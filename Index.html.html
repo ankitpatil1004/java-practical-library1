@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Practical Library</title>
+<style>
+:root{color-scheme:light;--ink:#182230;--muted:#667085;--line:#e4e7ec;--surface:#fff;--canvas:#f5f7fb;--accent:#2457c5;--code:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:16px max(20px,calc((100vw - 1180px)/2))}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-weight:800;font-size:19px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}
+.search-wrap{display:flex;gap:8px;flex:1;max-width:620px}.search-wrap input{width:100%;padding:12px 14px;border:1px solid #cfd5df;border-radius:10px;font:inherit;outline:none}.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #2457c51c}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:9px;font:inherit;cursor:pointer}button.active{background:#eaf0ff;border-color:#b8c9f7;color:#173f9e}
+main{max-width:1180px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:112px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+nav strong{display:block;margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+nav button{display:block;width:100%;text-align:left;margin:6px 0;line-height:1.35}
+.content{min-width:0}.document{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 14px #10182808}.document[hidden]{display:none}
+.document-heading{padding:25px 28px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fff,#f8faff)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent)}h1{font-size:26px;line-height:1.2;margin:7px 0 0;letter-spacing:-.6px}
+.document-body{padding:22px 28px 34px}.topic{font-size:19px;line-height:1.4;margin:28px 0 13px;padding-top:10px;border-top:1px solid var(--line)}.topic:first-child{margin-top:0;border-top:0;padding-top:0}
+h3{font-size:15px;margin:17px 0 8px;color:#344054}.source-line{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:2px 12px;background:var(--code);border-left:2px solid #d8deea;font:13px/1.58 ui-monospace,SFMono-Regular,Consolas,monospace;color:#263449}
+.output-title{font-size:13px;margin:18px 0 8px;color:#174ea6}.source-space{height:9px}
+mark{background:#ffec99;color:inherit;border-radius:2px}.status{color:var(--muted);font-size:13px;margin:12px 2px}
+.no-results{display:none;background:white;padding:28px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+@media(max-width:760px){header{padding:12px 14px}main{display:block;padding:0 12px;margin:16px auto}nav{position:static;margin-bottom:14px}.document-heading{padding:20px}.document-body{padding:16px}h1{font-size:22px}.topline{align-items:stretch}.search-wrap{max-width:none;order:2;flex-basis:100%}}
+@media print{header,nav{display:none}main{display:block;margin:0;padding:0}.document{border:0;box-shadow:none}.document[hidden]{display:block}.document{page-break-after:always}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <div class="brand">Java Practical Library<small>Network Programming · Artificial Intelligence</small></div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search code, practicals, output..." aria-label="Search all documents">
+      <button id="clear" type="button">Clear</button>
+    </div>
+  </div>
+</header>
+<main>
+  <nav aria-label="Documents">
+    <strong>Study documents</strong>
+    <button class="doc-tab active" data-doc="0">Network Programming Using Java</button>
+    <button class="doc-tab" data-doc="1">AI Practicals Using Java</button>
+    <p class="status" id="status" aria-live="polite">Showing all content.</p>
+  </nav>
+  <div class="content">
+    <div class="no-results" id="empty">No matching content found. Try another keyword.</div>
+    <section class="document" id="doc-0" data-title="network programming using java" ><div class="document-heading"><span class="eyebrow">DOCUMENT 1</span><h1>Network Programming Using Java</h1></div><div class="document-body"><h2 class="topic">Write an echo program with client and iterative server using TCP.</h2>
+<h3># Server Code</h3>
+<pre class="source-line">import java.io.OutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+
+public class Server {
+    public static void main(String[] args) {
+        try (ServerSocket server = new ServerSocket(9999)) {
+            System.out.println(&quot;waiting for a connection...&quot;);
+
+            // Iterative server: handles one client at a time.
+            try (Socket client = server.accept()) {
+                System.out.println(&quot;connected with &quot; + client.getRemoteSocketAddress());
+                OutputStream out = client.getOutputStream();
+                out.write(&quot;Welcome students&quot;.getBytes());
+                out.flush();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h3># Client Code</h3>
+<pre class="source-line">import java.io.InputStream;
+import java.net.Socket;
+
+public class Client {
+    public static void main(String[] args) {
+        try (Socket socket = new Socket(&quot;localhost&quot;, 9999)) {
+            InputStream in = socket.getInputStream();
+            byte[] buffer = new byte[1024];
+            int count = in.read(buffer);
+
+            if (count != -1) {
+                System.out.println(new String(buffer, 0, count));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** Output *****</h4>
+<pre class="source-line">Server output:
+waiting for a connection...
+connected with /127.0.0.1:&lt;dynamic-port&gt;
+
+Client output:
+Welcome students</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Write an echo program with client and concurrent server using TCP.</h2>
+<h3># Server Code</h3>
+<pre class="source-line">import java.io.InputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+
+public class Server {
+    private static void handleClient(Socket client) {
+        try (Socket socket = client) {
+            System.out.println(&quot;Connected by &quot; + socket.getRemoteSocketAddress());
+
+            socket.getOutputStream().write(&quot;Welcome to the server!&quot;.getBytes());
+            socket.getOutputStream().flush();
+
+            byte[] buffer = new byte[1024];
+            int count = socket.getInputStream().read(buffer);
+            if (count != -1) {
+                String message = new String(buffer, 0, count);
+                System.out.println(&quot;Received from &quot; +
+                    socket.getRemoteSocketAddress() + &quot;: &quot; + message);
+            }
+        } catch (Exception e) {
+            System.out.println(&quot;Client connection ended: &quot; + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        try (ServerSocket server = new ServerSocket(9999)) {
+            System.out.println(&quot;TCP Concurrent Server is listening...&quot;);
+
+            while (true) {
+                Socket client = server.accept();
+                Thread thread = new Thread(() -&gt; handleClient(client));
+                thread.start();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<h3># Client Code</h3>
+<pre class="source-line">import java.io.InputStream;
+import java.net.Socket;
+
+public class Client {
+    public static void main(String[] args) {
+        // Use localhost when the client and server run on the same computer.
+        try (Socket socket = new Socket(&quot;localhost&quot;, 9999)) {
+            byte[] buffer = new byte[1024];
+            int count = socket.getInputStream().read(buffer);
+
+            if (count != -1) {
+                System.out.println(new String(buffer, 0, count));
+            }
+
+            socket.getOutputStream().write(&quot;Hello Server&quot;.getBytes());
+            socket.getOutputStream().flush();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** Output *****</h4>
+<pre class="source-line">Server output:
+TCP Concurrent Server is listening...
+Connected by /127.0.0.1:&lt;dynamic-port&gt;
+Received from /127.0.0.1:&lt;dynamic-port&gt;: Hello Server
+
+Client output:
+Welcome to the server!</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Write an echo program with client and concurrent server using UDP.</h2>
+<h3># Server Code</h3>
+<pre class="source-line">import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.nio.charset.StandardCharsets;
+
+public class Server {
+    private static void handleClient(DatagramPacket request, DatagramSocket socket) {
+        try {
+            String message = new String(request.getData(), 0, request.getLength(),
+                                        StandardCharsets.UTF_8);
+            System.out.println(&quot;Received from &quot; + request.getAddress() + &quot;:&quot; +
+                               request.getPort() + &quot;: &quot; + message);
+
+            byte[] reply = &quot;Hello from UDP Concurrent Server&quot;
+                .getBytes(StandardCharsets.UTF_8);
+            DatagramPacket response = new DatagramPacket(
+                reply, reply.length, request.getAddress(), request.getPort());
+            synchronized (socket) {
+                socket.send(response);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        try (DatagramSocket socket = new DatagramSocket(9999)) {
+            System.out.println(&quot;UDP Server is listening...&quot;);
+
+            while (true) {
+                byte[] buffer = new byte[1024];
+                DatagramPacket request = new DatagramPacket(buffer, buffer.length);
+                socket.receive(request);
+
+                // Copy packet data before passing it to a separate thread.
+                byte[] packetData = new byte[request.getLength()];
+                System.arraycopy(request.getData(), request.getOffset(),
+                                 packetData, 0, request.getLength());
+                DatagramPacket copied = new DatagramPacket(
+                    packetData, packetData.length,
+                    request.getAddress(), request.getPort());
+
+                new Thread(() -&gt; handleClient(copied, socket)).start();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h3># Client Code</h3>
+<pre class="source-line">import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.nio.charset.StandardCharsets;
+
+public class Client {
+    public static void main(String[] args) {
+        try (DatagramSocket socket = new DatagramSocket()) {
+            byte[] message = &quot;Hello UDP Server&quot;.getBytes(StandardCharsets.UTF_8);
+            InetAddress address = InetAddress.getByName(&quot;localhost&quot;);
+            socket.send(new DatagramPacket(message, message.length, address, 9999));
+
+            byte[] buffer = new byte[1024];
+            DatagramPacket response = new DatagramPacket(buffer, buffer.length);
+            socket.receive(response);
+
+            System.out.println(&quot;Received: &quot; +
+                new String(response.getData(), 0, response.getLength(),
+                           StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<h4 class="output-title">***** Output *****</h4>
+<pre class="source-line">Server output:
+UDP Server is listening...
+Received from /127.0.0.1:&lt;dynamic-port&gt;: Hello UDP Server
+
+Client output:
+Received: Hello from UDP Concurrent Server</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">4. Write a client and server program for chatting.</pre>
+<h3># Server Code</h3>
+<pre class="source-line">import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class Server {
+    private static final Set&lt;PrintWriter&gt; clients = ConcurrentHashMap.newKeySet();
+
+    private static void broadcast(String message, PrintWriter sender) {
+        for (PrintWriter client : clients) {
+            if (client != sender) {
+                client.println(message);
+            }
+        }
+    }
+
+    private static void handleClient(Socket socket) {
+        PrintWriter out = null;
+        try (Socket client = socket;
+             BufferedReader in = new BufferedReader(
+                 new InputStreamReader(client.getInputStream()))) {
+            out = new PrintWriter(client.getOutputStream(), true);
+            clients.add(out);
+            String address = client.getRemoteSocketAddress().toString();
+            System.out.println(&quot;New connection: &quot; + address);
+
+            String message;
+            while ((message = in.readLine()) != null) {
+                if (message.equalsIgnoreCase(&quot;/quit&quot;)) {
+                    break;
+                }
+                System.out.println(address + &quot; says: &quot; + message);
+                broadcast(address + &quot; says: &quot; + message, out);
+            }
+        } catch (Exception e) {
+            System.out.println(&quot;Client disconnected.&quot;);
+        } finally {
+            if (out != null) clients.remove(out);
+        }
+    }
+
+    public static void main(String[] args) {
+        try (ServerSocket server = new ServerSocket(65432)) {
+            System.out.println(&quot;Server started on 127.0.0.1:65432&quot;);
+            while (true) {
+                Socket client = server.accept();
+                new Thread(() -&gt; handleClient(client)).start();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h3># Client Code</h3>
+<pre class="source-line">import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.net.Socket;
+
+public class Client {
+    public static void main(String[] args) {
+        try (Socket socket = new Socket(&quot;localhost&quot;, 65432);
+             BufferedReader serverInput = new BufferedReader(
+                 new InputStreamReader(socket.getInputStream()));
+             PrintWriter serverOutput = new PrintWriter(
+                 socket.getOutputStream(), true);
+             BufferedReader keyboard = new BufferedReader(
+                 new InputStreamReader(System.in))) {
+            System.out.println(&quot;Connected to chat server. Type /quit to exit.&quot;);
+            Thread receiver = new Thread(() -&gt; {
+                try {
+                    String message;
+                    while ((message = serverInput.readLine()) != null) {
+                        System.out.println(message);
+                    }
+                } catch (Exception e) {
+                    // Connection closed.
+                }
+            });
+            receiver.setDaemon(true);
+            receiver.start();
+
+            String message;
+            while ((message = keyboard.readLine()) != null) {
+                serverOutput.println(message);
+                if (message.equalsIgnoreCase(&quot;/quit&quot;)) break;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** Output *****</h4>
+<pre class="source-line">Server output (example):
+Server started on 127.0.0.1:65432
+New connection: /127.0.0.1:&lt;dynamic-port&gt;
+/127.0.0.1:&lt;dynamic-port&gt; says: Hii
+/127.0.0.1:&lt;dynamic-port&gt; says: I am Chatbot
+
+Client output:
+Connected to chat server. Type /quit to exit.
+
+Run two or more clients to exchange messages. Messages are broadcast to the other connected clients. Type /quit to disconnect.</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Write a program to retrieve date and time using TCP.</h2>
+<h3># Server Code</h3>
+<pre class="source-line">import java.io.PrintWriter;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class Server {
+    public static void main(String[] args) {
+        DateTimeFormatter format = DateTimeFormatter.ofPattern(&quot;yy-MM-dd HH:mm:ss&quot;);
+        try (ServerSocket server = new ServerSocket(9999)) {
+            System.out.println(&quot;Server listening&quot;);
+            try (Socket client = server.accept()) {
+                String dateTime = LocalDateTime.now().format(format);
+                PrintWriter out = new PrintWriter(client.getOutputStream(), true);
+                out.println(dateTime);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h3># Client Code</h3>
+<pre class="source-line">import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.net.Socket;
+
+public class Client {
+    public static void main(String[] args) {
+        try (Socket socket = new Socket(&quot;localhost&quot;, 9999);
+             PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+             BufferedReader in = new BufferedReader(
+                 new InputStreamReader(socket.getInputStream()))) {
+            out.println(&quot;DateTime&quot;);
+            System.out.println(&quot;Received: &quot; + in.readLine());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** Output *****</h4>
+<pre class="source-line">Server output:
+Server listening
+
+Client output (example; date and time will vary):
+Received: 26-12-11 12:30:45</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Write a program to retrieve date and time using UDP.</h2>
+<h3># Server Code</h3>
+<pre class="source-line">import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class Server {
+    public static void main(String[] args) {
+        try (DatagramSocket socket = new DatagramSocket(9999)) {
+            System.out.println(&quot;UDP DateTime server is listening&quot;);
+            byte[] buffer = new byte[1024];
+            DatagramPacket request = new DatagramPacket(buffer, buffer.length);
+            socket.receive(request);
+
+            String dateTime = LocalDateTime.now().format(
+                DateTimeFormatter.ofPattern(&quot;yy-MM-dd HH:mm:ss&quot;));
+            byte[] responseData = dateTime.getBytes(StandardCharsets.UTF_8);
+            DatagramPacket response = new DatagramPacket(
+                responseData, responseData.length,
+                request.getAddress(), request.getPort());
+            socket.send(response);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h3># Client Code</h3>
+<pre class="source-line">import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.nio.charset.StandardCharsets;
+
+public class Client {
+    public static void main(String[] args) {
+        try (DatagramSocket socket = new DatagramSocket()) {
+            byte[] requestData = &quot;Give me Current Date and Time&quot;
+                .getBytes(StandardCharsets.UTF_8);
+            InetAddress address = InetAddress.getByName(&quot;localhost&quot;);
+            socket.send(new DatagramPacket(requestData, requestData.length,
+                                           address, 9999));
+
+            byte[] buffer = new byte[1024];
+            DatagramPacket response = new DatagramPacket(buffer, buffer.length);
+            socket.receive(response);
+
+            System.out.println(&quot;Received Date &amp; Time from: &quot; +
+                new String(response.getData(), 0, response.getLength(),
+                           StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** Output *****</h4>
+<pre class="source-line">Server output:
+UDP DateTime server is listening
+
+Client output (example; date and time will vary):
+Received Date &amp; Time from: 26-12-11 12:30:45</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Write a client and server program to implement file transfer.</h2>
+<h3># Server Code</h3>
+<pre class="source-line">import java.io.OutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Server {
+    public static void main(String[] args) {
+        String host = &quot;127.0.0.1&quot;;
+        int port = 65432;
+        Path filename = Path.of(&quot;server_file.txt&quot;);
+
+        try {
+            String content =
+                &quot;Hello, this is the data written by the server.\n&quot; +
+                &quot;This file will be sent to the client.\n&quot;;
+            Files.writeString(filename, content, StandardCharsets.UTF_8);
+
+            try (ServerSocket server = new ServerSocket(port)) {
+                System.out.println(&quot;Server listening on &quot; + host + &quot;:&quot; + port);
+                try (Socket client = server.accept()) {
+                    System.out.println(&quot;Connected by &quot; + client.getRemoteSocketAddress());
+                    byte[] data = Files.readAllBytes(filename);
+                    OutputStream out = client.getOutputStream();
+                    out.write(data);
+                    out.flush();
+                    client.shutdownOutput();
+                    System.out.println(&quot;File written and sent successfully&quot;);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h3># Client Code</h3>
+<pre class="source-line">import java.io.InputStream;
+import java.net.Socket;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+
+public class Client {
+    public static void main(String[] args) {
+        String host = &quot;127.0.0.1&quot;;
+        int port = 65432;
+        Path filename = Path.of(&quot;received_file.txt&quot;);
+
+        try (Socket socket = new Socket(host, port);
+             InputStream in = socket.getInputStream()) {
+            System.out.println(&quot;Connected to server at &quot; + host + &quot;:&quot; + port);
+
+            try (var out = Files.newOutputStream(filename,
+                    StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)) {
+                byte[] buffer = new byte[1024];
+                int count;
+                while ((count = in.read(buffer)) != -1) {
+                    out.write(buffer, 0, count);
+                }
+            }
+            System.out.println(&quot;File received successfully&quot;);
+            System.out.println(&quot;Saved as: &quot; + filename.toAbsolutePath());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** Output *****</h4>
+<pre class="source-line">Server output:
+Server listening on 127.0.0.1:65432
+Connected by /127.0.0.1:&lt;dynamic-port&gt;
+File written and sent successfully
+
+Client output:
+Connected to server at 127.0.0.1:65432
+File received successfully
+Saved as: &lt;absolute-path-to-received_file.txt&gt;
+
+The server creates server_file.txt. The client saves the received file as received_file.txt.</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div></div></section>
+<section class="document" id="doc-1" data-title="ai practicals using java" hidden><div class="document-heading"><span class="eyebrow">DOCUMENT 2</span><h1>AI Practicals Using Java</h1></div><div class="document-body"><h2 class="topic">Assi. 1) Implement Simple Program for Chabot.</h2>
+<pre class="source-line">import java.util.Scanner;</pre>
+<pre class="source-line">class Chatbot {</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        Scanner sc = new Scanner(System.in);</pre>
+<pre class="source-line">        String message;</pre>
+<pre class="source-line">        System.out.println(&quot;Chatbot: Hello! Welcome to AI Chatbot.&quot;);</pre>
+<pre class="source-line">        System.out.println(&quot;Chatbot: Type &#x27;bye&#x27; to exit.&quot;);</pre>
+<pre class="source-line">        while (true) {</pre>
+<pre class="source-line">            System.out.print(&quot;You: &quot;);</pre>
+<pre class="source-line">            message = sc.nextLine().toLowerCase();</pre>
+<pre class="source-line">            if (message.contains(&quot;hello&quot;) || message.contains(&quot;hi&quot;)) {</pre>
+<pre class="source-line">                System.out.println(&quot;Chatbot: Hello! How are you?&quot;);</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">            else if (message.contains(&quot;how are you&quot;)) {</pre>
+<pre class="source-line">                System.out.println(&quot;Chatbot: I am fine. Thank you!&quot;);</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">            else if (message.contains(&quot;bye&quot;)) {</pre>
+<pre class="source-line">                System.out.println(&quot;Chatbot: Goodbye! Have a nice day.&quot;);</pre>
+<pre class="source-line">                break;</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">            else {</pre>
+<pre class="source-line">                System.out.println(&quot;Chatbot: Sorry, I don&#x27;t understand.&quot;);</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        sc.close();</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<pre class="source-line">Chatbot: Hello! Welcome to AI Chatbot.</pre>
+<pre class="source-line">Chatbot: Type &#x27;bye&#x27; to exit.</pre>
+<pre class="source-line">You: How are you</pre>
+<pre class="source-line">Chatbot: I am fine. Thank you!</pre>
+<pre class="source-line">You: bye</pre>
+<pre class="source-line">Chatbot: Goodbye! Have a nice day.</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Assi. 2) Implement Programs In Problem Solving And State Space Search In AI Missionary And Cannibals</h2>
+<pre class="source-line">import java.util.*;</pre>
+<pre class="source-line">public class MissionariesCannibals {</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        Queue&lt;int[]&gt; q = new LinkedList&lt;&gt;();</pre>
+<pre class="source-line">        Set&lt;String&gt; v = new HashSet&lt;&gt;();</pre>
+<pre class="source-line">        int[][] moves = {{1,0},{2,0},{0,1},{0,2},{1,1}};</pre>
+<pre class="source-line">        q.add(new int[]{3,3,1});</pre>
+<pre class="source-line">        while (!q.isEmpty()) {</pre>
+<pre class="source-line">            int[] s = q.poll();</pre>
+<pre class="source-line">            int m = s[0], c = s[1], b = s[2];</pre>
+<pre class="source-line">            System.out.println(m + &quot; &quot; + c + &quot; Boat=&quot; + b);</pre>
+<pre class="source-line">            if (m == 0 &amp;&amp; c == 0) {</pre>
+<pre class="source-line">                System.out.println(&quot;All crossed!&quot;);</pre>
+<pre class="source-line">                return;</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">            for (int[] x : moves) {</pre>
+<pre class="source-line">                int a = m + (b == 1 ? -x[0] : x[0]);</pre>
+<pre class="source-line">                int d = c + (b == 1 ? -x[1] : x[1]);</pre>
+<pre class="source-line">                int boat = 1 - b;</pre>
+<pre class="source-line">                if (a &gt;= 0 &amp;&amp; a &lt;= 3 &amp;&amp; d &gt;= 0 &amp;&amp; d &lt;= 3 &amp;&amp;</pre>
+<pre class="source-line">                    (a == 0 || d &lt;= a) &amp;&amp;</pre>
+<pre class="source-line">                    (3-a == 0 || 3-d &lt;= 3-a)) {</pre>
+<pre class="source-line">                    String key = a + &quot;,&quot; + d + &quot;,&quot; + boat;</pre>
+<pre class="source-line">                    if (v.add(key))</pre>
+<pre class="source-line">                        q.add(new int[]{a,d,boat});</pre>
+<pre class="source-line">                }</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">M   C</pre>
+<pre class="source-line">3    3    Boat = 1</pre>
+<pre class="source-line">3    2    Boat = 0</pre>
+<pre class="source-line">3    1    Boat = 0</pre>
+<pre class="source-line">2    2    Boat =0</pre>
+<pre class="source-line">3    3    Boat = 1</pre>
+<pre class="source-line">3    2    Boat = 1</pre>
+<pre class="source-line">3    0    Boat = 0</pre>
+<pre class="source-line">3    1    Boat = 1</pre>
+<pre class="source-line">1    1    Boat = 0</pre>
+<pre class="source-line">2    2    Boat = 1</pre>
+<pre class="source-line">0    2    Boat = 0</pre>
+<pre class="source-line">0    3    Boat = 1</pre>
+<pre class="source-line">0    1    Boat = 0</pre>
+<pre class="source-line">1    1    Boat = 1</pre>
+<pre class="source-line">0    2    Boat = 1</pre>
+<pre class="source-line">0    0    Boat = 0</pre>
+<pre class="source-line">All crossed! </pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">3) Implement Programs In Problem Solving And State Space Search In AI Tic-Tac-Toe </pre>
+<pre class="source-line">import java.util.*;</pre>
+<pre class="source-line">public class TicTacToe {</pre>
+<pre class="source-line">    static char[] b = {&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;4&#x27;,&#x27;5&#x27;,&#x27;6&#x27;,&#x27;7&#x27;,&#x27;8&#x27;,&#x27;9&#x27;};</pre>
+<pre class="source-line">    static void show() {</pre>
+<pre class="source-line">        for (int i = 0; i &lt; 9; i++) {</pre>
+<pre class="source-line">            System.out.print(b[i] + &quot; &quot;);</pre>
+<pre class="source-line">            if (i % 3 == 2) System.out.println();</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">    static boolean win(char p) {</pre>
+<pre class="source-line">        int[][] w = {{0,1,2},{3,4,5},{6,7,8},</pre>
+<pre class="source-line">                     {0,3,6},{1,4,7},{2,5,8},</pre>
+<pre class="source-line">                     {0,4,8},{2,4,6}};</pre>
+<pre class="source-line">        for (int[] x : w)</pre>
+<pre class="source-line">            if (b[x[0]] == p &amp;&amp; b[x[1]] == p &amp;&amp; b[x[2]] == p)</pre>
+<pre class="source-line">                return true;</pre>
+<pre class="source-line">        return false;</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        Scanner s = new Scanner(System.in);</pre>
+<pre class="source-line">        for (int t = 0; t &lt; 9; t++) {</pre>
+<pre class="source-line">            show();</pre>
+<pre class="source-line">            if (t % 2 == 0) {</pre>
+<pre class="source-line">                System.out.print(&quot;Enter position: &quot;);</pre>
+<pre class="source-line">                int n = s.nextInt() - 1;</pre>
+<pre class="source-line">                if (n &lt; 0 || n &gt; 8 || b[n] == &#x27;X&#x27; || b[n] == &#x27;O&#x27;) {</pre>
+<pre class="source-line">                    t--;</pre>
+<pre class="source-line">                    continue;</pre>
+<pre class="source-line">                }</pre>
+<pre class="source-line">                b[n] = &#x27;X&#x27;;</pre>
+<pre class="source-line">            } else {</pre>
+<pre class="source-line">                for (int i = 0; i &lt; 9; i++)</pre>
+<pre class="source-line">                    if (b[i] != &#x27;X&#x27; &amp;&amp; b[i] != &#x27;O&#x27;) {</pre>
+<pre class="source-line">                        b[i] = &#x27;O&#x27;;</pre>
+<pre class="source-line">                        break;</pre>
+<pre class="source-line">                    }</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">            if (win(t % 2 == 0 ? &#x27;X&#x27; : &#x27;O&#x27;)) {</pre>
+<pre class="source-line">                show();</pre>
+<pre class="source-line">                System.out.println(t % 2 == 0 ? &quot;You Win!&quot; : &quot;Computer Wins!&quot;);</pre>
+<pre class="source-line">                return;</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        show();</pre>
+<pre class="source-line">        System.out.println(&quot;Draw!&quot;);</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">Enter position: 1</pre>
+<pre class="source-line">X 2 3</pre>
+<pre class="source-line">4 5 6</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">X O 3</pre>
+<pre class="source-line">4 5 6</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">Enter position: 2</pre>
+<pre class="source-line">X O 3</pre>
+<pre class="source-line">4 5 6</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">Enter position: 3</pre>
+<pre class="source-line">X O X</pre>
+<pre class="source-line">4 5 6</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">X O X</pre>
+<pre class="source-line">O 5 6</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">Enter position: 4</pre>
+<pre class="source-line">X O X</pre>
+<pre class="source-line">O 5 6</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">Enter position: 5</pre>
+<pre class="source-line">X O X</pre>
+<pre class="source-line">O X 6</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">X O X</pre>
+<pre class="source-line">O X O</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">Enter position: 6</pre>
+<pre class="source-line">X O X</pre>
+<pre class="source-line">O X O</pre>
+<pre class="source-line">7 8 9</pre>
+<pre class="source-line">Enter position: 7</pre>
+<pre class="source-line">X O X</pre>
+<pre class="source-line">O X O</pre>
+<pre class="source-line">X 8 9</pre>
+<pre class="source-line">You Win!</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Assi. 4) Implement Programs In Problem Solving And State Space Search In AI Tower Of Hanoi.</h2>
+<pre class="source-line">import java.util.Scanner;</pre>
+<pre class="source-line">public class TowerOfHanoi {</pre>
+<pre class="source-line">    static void tower(int n, char a, char b, char c) {</pre>
+<pre class="source-line">        if (n == 1) {</pre>
+<pre class="source-line">            System.out.println(&quot;Move &quot; + a + &quot; to &quot; + c);</pre>
+<pre class="source-line">            return;</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        tower(n - 1, a, c, b);</pre>
+<pre class="source-line">        System.out.println(&quot;Move &quot; + a + &quot; to &quot; + c);</pre>
+<pre class="source-line">        tower(n - 1, b, a, c);</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        Scanner sc = new Scanner(System.in);</pre>
+<pre class="source-line">        System.out.print(&quot;Enter disks: &quot;);</pre>
+<pre class="source-line">        int n = sc.nextInt();</pre>
+<pre class="source-line">        tower(n, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;);</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<pre class="source-line">Enter number of disks: 3</pre>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">Move disk 1 from A to C</pre>
+<pre class="source-line">Move disk 2 from A to B</pre>
+<pre class="source-line">Move disk 1 from C to B</pre>
+<pre class="source-line">Move disk 3 from A to C</pre>
+<pre class="source-line">Move disk 1 from B to A</pre>
+<pre class="source-line">Move disk 2 from B to C</pre>
+<pre class="source-line">Move disk 1 from A to C</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Assi. 5) Implement Programs In Problem Solving And State Space Search In AI Water-Jug.</h2>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">import java.util.*;</pre>
+<pre class="source-line">public class WaterJug {</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        Queue&lt;int[]&gt; q = new LinkedList&lt;&gt;();</pre>
+<pre class="source-line">        Set&lt;String&gt; v = new HashSet&lt;&gt;();</pre>
+<pre class="source-line">        int A = 4, B = 3, target = 2;</pre>
+<pre class="source-line">        q.add(new int[]{0, 0});</pre>
+<pre class="source-line">        while (!q.isEmpty()) {</pre>
+<pre class="source-line">            int[] s = q.poll();</pre>
+<pre class="source-line">            int x = s[0], y = s[1];</pre>
+<pre class="source-line">            if (!v.add(x + &quot;,&quot; + y)) continue;</pre>
+<pre class="source-line">            System.out.println(x + &quot; &quot; + y);</pre>
+<pre class="source-line">            if (x == target || y == target) {</pre>
+<pre class="source-line">                System.out.println(&quot;Target Achieved!&quot;);</pre>
+<pre class="source-line">                return;</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">            int p = Math.min(x, B-y);</pre>
+<pre class="source-line">            int r = Math.min(y, A-x);</pre>
+<pre class="source-line">            int[][] next = {</pre>
+<pre class="source-line">                {A,y}, {x,B}, {0,y}, {x,0},</pre>
+<pre class="source-line">                {x-p,y+p}, {x+r,y-r}</pre>
+<pre class="source-line">            };</pre>
+<pre class="source-line">            for (int[] n : next)</pre>
+<pre class="source-line">                q.add(n);</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<pre class="source-line">0 0</pre>
+<pre class="source-line">4 0</pre>
+<pre class="source-line">0 3</pre>
+<pre class="source-line">4 3</pre>
+<pre class="source-line">1 3</pre>
+<pre class="source-line">3 0</pre>
+<pre class="source-line">1 0</pre>
+<pre class="source-line">3 3</pre>
+<pre class="source-line">0 1</pre>
+<pre class="source-line">4 2</pre>
+<pre class="source-line">Target Achieved!</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Assi 6) Implement Algorithms In Depth First Search.</h2>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">import java.util.*;</pre>
+<pre class="source-line">public class DFS {</pre>
+<pre class="source-line">    static void dfs(int[][] graph, boolean[] visited, int vertex) {</pre>
+<pre class="source-line">        visited[vertex] = true;</pre>
+<pre class="source-line">        System.out.print(vertex + &quot; &quot;);</pre>
+<pre class="source-line">        for (int i = 0; i &lt; graph.length; i++) {</pre>
+<pre class="source-line">            if (graph[vertex][i] == 1 &amp;&amp; !visited[i]) {</pre>
+<pre class="source-line">                dfs(graph, visited, i);</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">        int[][] graph = {</pre>
+<pre class="source-line">            {0, 1, 1, 0, 0},</pre>
+<pre class="source-line">            {1, 0, 0, 1, 1},</pre>
+<pre class="source-line">            {1, 0, 0, 0, 0},</pre>
+<pre class="source-line">            {0, 1, 0, 0, 0},</pre>
+<pre class="source-line">            {0, 1, 0, 0, 0}</pre>
+<pre class="source-line">        };</pre>
+<pre class="source-line">        boolean[] visited = new boolean[5];</pre>
+<pre class="source-line">        System.out.println(&quot;DFS Traversal:&quot;);</pre>
+<pre class="source-line">        dfs(graph, visited, 0);</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<pre class="source-line">DFS Traversal:</pre>
+<pre class="source-line">0 1 3 4 2</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Assi. 7) Implement Algorithms In Breadth First Search.</h2>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">import java.util.*;</pre>
+<pre class="source-line">public class BFS {</pre>
+<pre class="source-line">    static void bfs(int[][] graph, int start) {</pre>
+<pre class="source-line">        boolean[] visited = new boolean[graph.length];</pre>
+<pre class="source-line">        Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();</pre>
+<pre class="source-line">        visited[start] = true;</pre>
+<pre class="source-line">        queue.add(start);</pre>
+<pre class="source-line">        while (!queue.isEmpty()) {</pre>
+<pre class="source-line">            int vertex = queue.poll();</pre>
+<pre class="source-line">            System.out.print(vertex + &quot; &quot;);</pre>
+<pre class="source-line">            for (int i = 0; i &lt; graph.length; i++) {</pre>
+<pre class="source-line">                if (graph[vertex][i] == 1 &amp;&amp; !visited[i]) {</pre>
+<pre class="source-line">                    visited[i] = true;</pre>
+<pre class="source-line">                    queue.add(i);</pre>
+<pre class="source-line">                }</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        int[][] graph = {</pre>
+<pre class="source-line">            {0, 1, 1, 0, 0},</pre>
+<pre class="source-line">            {1, 0, 0, 1, 1},</pre>
+<pre class="source-line">            {1, 0, 0, 0, 0},</pre>
+<pre class="source-line">            {0, 1, 0, 0, 0},</pre>
+<pre class="source-line">            {0, 1, 0, 0, 0}</pre>
+<pre class="source-line">        };</pre>
+<pre class="source-line">        System.out.println(&quot;BFS Traversal:&quot;);</pre>
+<pre class="source-line">        bfs(graph, 0);</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<pre class="source-line">BFS Traversal:</pre>
+<pre class="source-line">0 1 2 3 4</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Assi. 8) Implement A* Algorithm.</h2>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">import java.util.*;</pre>
+<pre class="source-line">public class AStar {</pre>
+<pre class="source-line">    static class Node implements Comparable&lt;Node&gt; {</pre>
+<pre class="source-line">        int vertex;</pre>
+<pre class="source-line">        int cost;</pre>
+<pre class="source-line">        Node(int vertex, int cost) {</pre>
+<pre class="source-line">            this.vertex = vertex;</pre>
+<pre class="source-line">            this.cost = cost;</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        public int compareTo(Node n) {</pre>
+<pre class="source-line">            return Integer.compare(this.cost, n.cost);</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        int[][] graph = {</pre>
+<pre class="source-line">            {0, 1, 4, 0, 0, 0},</pre>
+<pre class="source-line">            {1, 0, 2, 5, 0, 0},</pre>
+<pre class="source-line">            {4, 2, 0, 1, 3, 0},</pre>
+<pre class="source-line">            {0, 5, 1, 0, 3, 8},</pre>
+<pre class="source-line">            {0, 0, 3, 3, 0, 2},</pre>
+<pre class="source-line">            {0, 0, 0, 8, 2, 0}</pre>
+<pre class="source-line">        };</pre>
+<pre class="source-line">        int[] h = {6, 5, 3, 4, 2, 0};</pre>
+<pre class="source-line">        int n = graph.length;</pre>
+<pre class="source-line">        int[] g = new int[n];</pre>
+<pre class="source-line">        int[] parent = new int[n];</pre>
+<pre class="source-line">        Arrays.fill(g, Integer.MAX_VALUE);</pre>
+<pre class="source-line">        Arrays.fill(parent, -1);</pre>
+<pre class="source-line">        PriorityQueue&lt;Node&gt; pq = new PriorityQueue&lt;&gt;();</pre>
+<pre class="source-line">        int start = 0;</pre>
+<pre class="source-line">        int goal = 5;</pre>
+<pre class="source-line">        g[start] = 0;</pre>
+<pre class="source-line">        pq.add(new Node(start, h[start]));</pre>
+<pre class="source-line">        while (!pq.isEmpty()) {</pre>
+<pre class="source-line">            Node current = pq.poll();</pre>
+<pre class="source-line">            int u = current.vertex;</pre>
+<pre class="source-line">            if (u == goal)</pre>
+<pre class="source-line">                break;</pre>
+<pre class="source-line">            if (current.cost != g[u] + h[u])</pre>
+<pre class="source-line">                continue;</pre>
+<pre class="source-line">            for (int v = 0; v &lt; n; v++) {</pre>
+<pre class="source-line">                if (graph[u][v] &gt; 0) {</pre>
+<pre class="source-line">                    int newCost = g[u] + graph[u][v];</pre>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">                    if (newCost &lt; g[v]) {</pre>
+<pre class="source-line">                        g[v] = newCost;</pre>
+<pre class="source-line">                        parent[v] = u;</pre>
+<pre class="source-line">                        int f = g[v] + h[v];</pre>
+<pre class="source-line">                        pq.add(new Node(v, f));</pre>
+<pre class="source-line">                    }</pre>
+<pre class="source-line">                }</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        if (g[goal] == Integer.MAX_VALUE) {</pre>
+<pre class="source-line">            System.out.println(&quot;Path not found.&quot;);</pre>
+<pre class="source-line">            return;</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        Stack&lt;Integer&gt; path = new Stack&lt;&gt;();</pre>
+<pre class="source-line">        int current = goal;</pre>
+<pre class="source-line">        while (current != -1) {</pre>
+<pre class="source-line">            path.push(current);</pre>
+<pre class="source-line">            current = parent[current];</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        System.out.println(&quot;Shortest Path:&quot;);</pre>
+<pre class="source-line">        while (!path.isEmpty()) {</pre>
+<pre class="source-line">            System.out.print(path.pop());</pre>
+<pre class="source-line">            if (!path.isEmpty())</pre>
+<pre class="source-line">                System.out.print(&quot; -&gt; &quot;);</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        System.out.println();</pre>
+<pre class="source-line">        System.out.println(&quot;Total Cost: &quot; + g[goal]);</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<pre class="source-line">Shortest Path:</pre>
+<pre class="source-line">0 -&gt; 1 -&gt; 2 -&gt; 4 -&gt; 5</pre>
+<pre class="source-line">Total Cost: 8</pre>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<div class="source-space" aria-hidden="true"></div>
+<h2 class="topic">Assi. 9) Implement Program For Travelling Salesman Problem. give practial code in java</h2>
+<div class="source-space" aria-hidden="true"></div>
+<pre class="source-line">public class TSP {</pre>
+<pre class="source-line">    static int n = 4, min = 999;</pre>
+<pre class="source-line">    static int[][] cost = {</pre>
+<pre class="source-line">        {0,10,15,20},</pre>
+<pre class="source-line">        {10,0,35,25},</pre>
+<pre class="source-line">        {15,35,0,30},</pre>
+<pre class="source-line">        {20,25,30,0}</pre>
+<pre class="source-line">    };</pre>
+<pre class="source-line">    static void tsp(int city, boolean[] v, int count, int sum) {</pre>
+<pre class="source-line">        if (count == n) {</pre>
+<pre class="source-line">            min = Math.min(min, sum + cost[city][0]);</pre>
+<pre class="source-line">            return;</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">        for (int i = 0; i &lt; n; i++) {</pre>
+<pre class="source-line">            if (!v[i]) {</pre>
+<pre class="source-line">                v[i] = true;</pre>
+<pre class="source-line">                tsp(i, v, count + 1, sum + cost[city][i]);</pre>
+<pre class="source-line">                v[i] = false;</pre>
+<pre class="source-line">            }</pre>
+<pre class="source-line">        }</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">    public static void main(String[] args) {</pre>
+<pre class="source-line">        boolean[] v = new boolean[n];</pre>
+<pre class="source-line">        v[0] = true;</pre>
+<pre class="source-line">        tsp(0, v, 1, 0);</pre>
+<pre class="source-line">        System.out.println(&quot;Minimum Cost: &quot; + min);</pre>
+<pre class="source-line">    }</pre>
+<pre class="source-line">}</pre>
+<div class="source-space" aria-hidden="true"></div>
+<h4 class="output-title">***** OUTPUT *****</h4>
+<pre class="source-line">Minimum Cost: 80</pre></div></section>
+  </div>
+</main>
+<script>
+const search = document.getElementById('search');
+const clear = document.getElementById('clear');
+const tabs = [...document.querySelectorAll('.doc-tab')];
+const docs = [...document.querySelectorAll('.document')];
+const status = document.getElementById('status');
+const empty = document.getElementById('empty');
+let activeDoc = 0;
+function apply(){
+  const q = search.value.trim().toLowerCase();
+  let visibleCount = 0, matches = 0;
+  docs.forEach((doc,i)=>{
+    const selected = i === activeDoc;
+    const text = doc.innerText.toLowerCase();
+    const match = !q || text.includes(q);
+    doc.hidden = !(selected && match);
+    if(selected && match){visibleCount++; matches++;}
+  });
+  empty.style.display = visibleCount ? 'none' : 'block';
+  status.textContent = q ? (visibleCount ? 'Search matched this document.' : 'No match in this document.') : 'Showing all content.';
+}
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  activeDoc = Number(tab.dataset.doc);
+  tabs.forEach(t=>t.classList.toggle('active',t===tab));
+  apply();
+}));
+search.addEventListener('input',apply);
+clear.addEventListener('click',()=>{search.value='';apply();search.focus();});
+apply();
+</script>
+</body>
+</html>
